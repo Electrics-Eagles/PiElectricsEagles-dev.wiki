@@ -11,4 +11,7 @@
 5) Finnaly run the script and enjoy installation of all deps and build code.
 
 
+For manual build had look Build Using cross page 
+
+
  
