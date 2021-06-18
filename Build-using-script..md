@@ -1,4 +1,4 @@
-1) Make sure that you are runnig on Linux and it has apt as package manager . We advice you use  Ubuntu 20.04.2 LTS or Ubuntu 21.04 aslo make sure that you had wget installed.
+1) Make sure that you are running on Linux and it has apt as package manager It requirement for build code . We advice you use  Ubuntu 20.04.2 LTS or Ubuntu 21.04 aslo make sure that you had wget installed.
 2) Make new directory using mkdir :
    ```Bash 
       mkdir drone && cd drone 
