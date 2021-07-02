@@ -7,3 +7,5 @@ Example :
 ```Bash
 dtoverlay=i2c-gpio,bus=0,i2c_gpio_sda=23,i2c_gpio_scl=24
 ``` 
+
+Add the modprobe i2c-gpio driver.
