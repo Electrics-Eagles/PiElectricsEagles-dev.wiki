@@ -24,7 +24,7 @@
 
 Изучить наш код и может даже добавить что-то от себя https://github.com/Electrics-Eagles/PiElectricsEagles-dev
 
-Помочь с дизайном ) (У нас плохой вкус ахахаха)
+Помочь с дизайном ) 
 [Developing Logging system.pdf](https://github.com/Electrics-Eagles/PiElectricsEagles-dev/files/8408765/Developing.Logging.system.pdf)
 
 А так же можете изучить наши две работы:
