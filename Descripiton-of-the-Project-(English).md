@@ -1,6 +1,11 @@
 The project is born in 2019 spontaneously initaly we had an idea to build a drone that is modify for different tasks. The first verison was build on arduino and it took an year to make prototype that was able to fly.However the problem was that just to make drone was used 29.5 KiloBytes of flash inside arduino. Of course there was a way to add more arduino boards , tape and super glue and hope that it will fly. But when we are talking about experiments with PID regulator or even adding artifical intelegence we are not talking about Arduino and Microprosseros anymore, now we are using at least Linux on board with megabytes of RAM! 
 
-Стало ясно что надо переводить на что-то более мощное и тут под рукой лежала заказанная за 13 долларов Pi Zero ! Так и стало у дрона 512Mb Ram, и одно ядро! С железом мы разобрались быстро  сделали мозги на базе старого доброго MPU6050 и в качестве гироскопа и акселерометра и повесили pca9685 как PWM преобразователь ( в планах переходить на d-shot600) (В качестве движков были выбраны ready to sky 920kv рама : f450 регули simonk 30a ) ,Схема
+There was 100% sure that we need change our board to something more powerful, that arduino. And I found in my table Raspberry PI Zero that i bought recenly for 13$, and we make desition to drone have RPI Zero as an main controller.
+
+
+ The Raspberry Pi has an 512Mb of RAM and one core of ARM CPU, however the only mini-computer is not enoguht to make drone fly, so the discution about the IMU sensors was begin. Solution was found quickly, the classical MPU6050 module , because is it popular and cheap.
+Next problem we faced was that RPI Zero has only two PWM outputs, whereas our project requred at least 4. So we take PCA9685 as PWM convertor that was connected to RPI  using i2c and pwm to motors. Also the frame and the motors was requred, so we choosen, ReadyToSky 920kv ,Simonk 30A and F450 frame.
+
 
 С  Софтом у нас все сложнее, так как софт изначально написан на С++ , причем под Arduino и там много platform-dependent code  , это надо было  портировать на Raspberry Pi Zero! В качестве языка программирования был выбран Rust ! Как очень известный язык программирования да и довольно быстрый в runtime! (Шутки про питон вошли в чат ). Наш код Мы не скрываем того что по сути наш код это порт однако в планах переработать кучу мест в коде ! YMFC-AL/YMFC-32
 
