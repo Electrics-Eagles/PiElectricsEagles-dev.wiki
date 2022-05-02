@@ -1,35 +1,34 @@
-The project is born in 2019 spontaneously initaly we had an idea to build a drone that is modify for different tasks. The first verison was build on arduino and it took an year to make prototype that was able to fly.However the problem was that just to make drone was used 29.5 KiloBytes of flash inside arduino. Of course there was a way to add more arduino boards , tape and super glue and hope that it will fly. But when we are talking about experiments with PID regulator or even adding artifical intelegence we are not talking about Arduino and Microprosseros anymore, now we are using at least Linux on board with megabytes of RAM! 
+# How a project was born!
 
-There was 100% sure that we need change our board to something more powerful, that arduino. And I found in my table Raspberry PI Zero that i bought recenly for 13$, and we make desition to drone have RPI Zero as an main controller.
+The project was born in 2019 spontaneously  we had an idea to build a drone that is modified for different tasks. The first version was built on an arduino and it took a year to make a prototype that was able to fly.However the problem was that just to make the drone used 29.5 KiloBytes of flash inside the Arduino. Of course there was a way to add more arduino boards , tape and super glue and hope that it will fly. But when we are talking about experiments with PID regulator or even adding artificial intelligence we are not talking about Arduino and Microprocessor anymore, now we are using at least Linux on board with megabytes of RAM! 
+# Hardware
+There was 100% sure that we need change our board to something more powerful, that arduino. And I found in my table a Raspberry PI Zero that I bought recently for 13$, and we decided to have the RPI Zero as a main controller.
+ The Raspberry Pi has 512Mb of RAM and one core of ARM CPU, however the only mini-computer is not enough to make drones fly, so the discussion about the IMU sensors was begun. Solution was found quickly, the classical MPU6050 module , because it is popular and cheap.
+Next problem we faced was that RPI Zero has only two PWM outputs, whereas our project required at least 4. So we take PCA9685 as PWM convertor that was connected to RPI  using i2c and pwm to motors. Also the frame and the motors was required, so we chosen, ReadyToSky 920kv ,Simonk 30A and F450 frame.
+
+# Software
+The harder part of this project is  software , the software in italy is written on C++ with using Arduino frameworks, sadly but it contains a high amount of platform-dependent code that should be rewritten in case work on RPi. As we understand that there is a lot of code to rewrite, why not port it to another language. And a choice on Rust was made , it is very popular and in some time quite fast (Yes yes jokes about Python and its speed). We are not hiding if our code is a port of YMFC-AL / YMFC-32 for RPI on Rust. However there are a lot of changes and tweaks that make drones more stable.
+
+# OS on Drone
+
+One more challenge was what OS to install on the drone. It was almost 100% sure that we will use some variation on Linux. The first choice was Raspberry PI Lite OS , and we aren't happy with its boot speed and resources consumption and it is not working well in Real Time. But we quickly found a solution, buildroot and we built our own Linux variant that will be used in drones. Also it has many programming languages runtimes such as Node.JS,C++,Rust and don`t worry Python is there as well.
+
+More information is on the PiElectricsEaglesOS repo.
+
+# Logging
+
+On real tests, we were pretty sure that we needed to analyse the problems and what happens in flight and build graphs, and  process information from sensors. So it was understandable that we needed software that would allow us to analyse, so in the beginning it was just script on Python then when we found that is not enough and other variations of software was built. Currently we had two versions that we use , first is only Windows on C# and supports plugins, and second on Rust + CSS+JS+HTML and currently is not supporting plugins.
+
+# Current problem
+Is that drone rotated on the yaw axis? (Well we found a problem already) 
 
 
- The Raspberry Pi has an 512Mb of RAM and one core of ARM CPU, however the only mini-computer is not enoguht to make drone fly, so the discution about the IMU sensors was begin. Solution was found quickly, the classical MPU6050 module , because is it popular and cheap.
-Next problem we faced was that RPI Zero has only two PWM outputs, whereas our project requred at least 4. So we take PCA9685 as PWM convertor that was connected to RPI  using i2c and pwm to motors. Also the frame and the motors was requred, so we choosen, ReadyToSky 920kv ,Simonk 30A and F450 frame.
+# Social media and other
+
+Our instagram: (Not only drones ,but quite squirrels as well) :  @electricseagles2020
+
+Our code: https://github.com/Electrics-Eagles
 
 
-С  Софтом у нас все сложнее, так как софт изначально написан на С++ , причем под Arduino и там много platform-dependent code  , это надо было  портировать на Raspberry Pi Zero! В качестве языка программирования был выбран Rust ! Как очень известный язык программирования да и довольно быстрый в runtime! (Шутки про питон вошли в чат ). Наш код Мы не скрываем того что по сути наш код это порт однако в планах переработать кучу мест в коде ! YMFC-AL/YMFC-32
 
-Однако остался нерешенным вопрос  об ОС на дроне, ответ нашли быстро Raspberry Pi Lite OS однако скоро стало понятно что данная ОСь избыточна и слишком прожорлива к тому же не умеет Real Time! Поэтому вооружившись buildroot и мануалами собрали свой вариант Linux , который нас полностью устраивает.  (Питон там тоже есть не переживайте)
-
-Подробнее можно ознакомится PiElectricsEaglesOS
-
-На реальных тестах стало понятно что так просто оно не взлетит и надо более подробно анализировать что происходит в полете и строить графики и обрабатывать инфу с сенсоров! Следовательно нужен софт который будет это делать , сначала это был просто скрипт на питоне, потом прога на питоне и все это выросло в то что видете сейчас! Технически там сложного ничего нет, просто читать текстовые файлы и обрабатывать их и просто строить графики с возможностью прогнать плагинами!
-
-И сейчас главный демон с которым мы боремся это вращение по оси рысканья , которая сводит на нет рабочую систему стабилизации!
-
-А еще мы любим белок ) ))
-
-Если вас заинтересовало то можете :
-
-Залезть на наш сайт почитать там
-
-Подписатся на наш инстаграм ( там не только дроны , но и белки )  @electricseagles2020
-
-Изучить наш код и может даже добавить что-то от себя https://github.com/Electrics-Eagles/PiElectricsEagles-dev
-
-Помочь с дизайном ) Developing Logging system.pdf
-
-А так же можете изучить наши две работы: Electrics Eagles Report_compressed.pdf
-
-Будем очень благодарны если сможете посмотреть на логи вот тут : https://github.com/Electrics-Eagles/ElectricsEagles-Log-Collection и используя наш софт посмотреть на графики опытным  глазом и подсказать что-то!
 
