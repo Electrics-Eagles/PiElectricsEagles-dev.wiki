@@ -12,7 +12,7 @@ There are several not really complicated steps to follow for became a developer 
 
 2. See your code on that topic and try understand main ideas . If something not clear contact us on discord server or make discussion here.
 2.1 Install all tools by our instructions on wiki`s and try to build the code. Then move next stage ..
-3. Try write code and if you like it  make pull request. Obligatory email and ask us to pull request code. If we like it we will reply and give you explanation what next. It we don`t like it we will reply as well and send you improvement to make :) 
+3. Try write code and if you like it  make pull request. Obligatory email and ask us to pull request code. If we like it we will reply and give you explanation what next. If we don`t like it we will reply as well and send you improvement to make :) 
 
 Good luck , and remember only your support make that project have awesome power. Is open source and let`s use it opportunities.
    
